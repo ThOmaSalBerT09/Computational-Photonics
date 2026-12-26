@@ -7,7 +7,11 @@ import matplotlib
 matplotlib.use("TkAgg")
 import matplotlib.pyplot as plt
 from scipy.optimize import brentq
+from pathlib import Path
 
+# Create folder to store figures
+figures_dir = Path(__file__).resolve().parent / "figures"
+figures_dir.mkdir(exist_ok=True)
 
 # Refractive indices
 n1 = 1.0
@@ -109,6 +113,17 @@ plt.xlim(-1, d+1)
 plt.ylim(-b-1, a+1)
 plt.legend()
 plt.grid(alpha=0.3)
+
+#to save figures
+plt.figure(1)
+plt.savefig(figures_dir / "01_optical_path_length.png", dpi=300, bbox_inches="tight")
+
+plt.figure(2)
+plt.savefig(figures_dir / "02_opl_derivative.png", dpi=300, bbox_inches="tight")
+
+plt.figure(3)
+plt.savefig(figures_dir / "03_ray_trajectory.png", dpi=300, bbox_inches="tight")
+
 plt.show()
 
 #conclusion 
