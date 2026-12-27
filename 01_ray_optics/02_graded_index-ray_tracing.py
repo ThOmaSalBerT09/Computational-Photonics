@@ -30,7 +30,6 @@ n_derivative_analytical = (-n0 * alpha**2 * y) / np.sqrt(1 - alpha**2 * y**2)
 
 #figure 1: Refractive index profile
 plt.figure(1)
-plt.savefig(figures_dir / "04_refractive_index_profile.png", dpi=300, bbox_inches="tight")
 plt.plot(y, n, label="Refractive Index")
 plt.xlabel("Transverse Position y (m)")
 plt.ylabel("Refractive Index n(y)")
@@ -40,7 +39,6 @@ plt.grid(True)
 
 #figure 2: Derivative of refractive index (dn/dy using the numerical and analytical methods)
 plt.figure(2)
-plt.savefig(figures_dir / "05_refractive_index_gradient.png", dpi=300, bbox_inches="tight")
 plt.plot(y, n_derivative, label="Numerical Derivative")
 plt.plot(y, n_derivative_analytical, "r--", label="Analytical Derivative")
 plt.axhline(0, color="black", linestyle="--")
@@ -73,7 +71,6 @@ y_numerical = solution.y[0]
 
 #figure 3: Comparison of all 3 solutions 
 plt.figure(3)
-plt.savefig(figures_dir / "06_graded_index_ray_trajectory.png", dpi=300, bbox_inches="tight")
 plt.plot(z, y_exact, 'b-', linewidth=2, label="Exact Analytical Solution")
 plt.plot(z, y_paraxial, 'r--', label="Paraxial Approximation")
 plt.plot(z, y_numerical, 'g:', linewidth=2, label="Numerical Solution")
@@ -103,7 +100,6 @@ print(f"Mean paraxial error: {mean_E2:.6e} m")
 
 #figure 4: Numerical error 
 plt.figure(4)
-plt.savefig(figures_dir / "07_numerical_error.png", dpi=300, bbox_inches="tight")
 plt.plot(z, E1, label="Numerical Error")
 plt.xlabel("Propagation Distance z (m)")
 plt.ylabel("Absolute Error (m)")
@@ -113,13 +109,18 @@ plt.grid(True)
 
 #figure 5: Paraxial approximation error
 plt.figure(5)
-plt.savefig(figures_dir / "08_paraxial_approximation_error.png", dpi=300, bbox_inches="tight")
 plt.plot(z, E2, label="Paraxial Approximation Error")
 plt.xlabel("Propagation Distance z (m)")
 plt.ylabel("Absolute Error (m)")
 plt.title("Paraxial Approximation Error")
 plt.legend()
 plt.grid(True)
+
+plt.savefig(figures_dir / "04_refractive_index_profile.png", dpi=300, bbox_inches="tight")
+plt.savefig(figures_dir / "05_refractive_index_gradient.png", dpi=300, bbox_inches="tight")
+plt.savefig(figures_dir / "06_graded_index_ray_trajectory.png", dpi=300, bbox_inches="tight")
+plt.savefig(figures_dir / "07_numerical_error.png", dpi=300, bbox_inches="tight")
+plt.savefig(figures_dir / "08_paraxial_approximation_error.png", dpi=300, bbox_inches="tight")
 
 plt.show()
 
